@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="menu" th:fragment="menu">
+    <a href="/home" th:text="#{menu.home}">TC</a> |
+    <a href="/about" th:text="#{menu.about}">GT</a> |
+    <a href="/products" th:text="#{menu.products}">SP</a> |
+    <a href="/contact" th:text="#{menu.contact}">LH</a>
+
+    <!-- Thanh tìm kiếm -->
+    <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" th:placeholder="#{search.placeholder}" />
+        <button type="submit" th:text="#{search.button}"></button>
+    </form>
+</nav>
+</body>
+</html>

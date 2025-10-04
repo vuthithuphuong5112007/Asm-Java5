@@ -1,0 +1,60 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="shared/layout :: view(~{::title}, ~{::section})">
+
+<head>
+  <title>Giới thiệu</title>
+</head>
+
+<section class="hero" style="background-color:#2E2E2E; color:#FFFFFF; padding:60px 20px; text-align:center;">
+  <h1>Chào mừng đến với SimVN Store</h1>
+  <p>Sim số đẹp – sang trọng – dễ nhớ</p>
+  <a href="/sim/list" class="btn btn-primary" style="background-color:#555555; color:#FFF; padding:10px 20px; text-decoration:none; border-radius:5px;">Xem sim ngay</a>
+</section>
+
+
+<section class="about" style="background-color:#3A3A3A; color:#EEE; padding:50px 20px;">
+  <div class="container" style="max-width:1000px; margin:0 auto; display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
+    <!-- Ảnh minh họa -->
+    <div class="about-image" style="flex:1; min-width:400px;">
+      <img th:src="@{/aboutsim1.jpg}" alt="Giới thiệu sim" class="zoom-image" style="width:100%; height:auto; border-radius:8px;">
+    </div>
+
+    <div class="about-text" style="flex:1; min-width:400px;">
+    <h2>Về chúng tôi</h2>
+    <p>Chúng tôi cung cấp sim số đẹp, dễ nhớ và hợp phong thủy, giúp bạn tạo ấn tượng ngay từ số điện thoại.</p>
+  </div>
+</section>
+
+<section class="benefits" style="background-color:#2E2E2E; color:#EEE; padding:50px 20px;">
+  <div class="container" style="max-width:1000px; margin:0 auto; display:flex; gap:20px; flex-wrap:wrap;">
+    <div class="card" style="background-color:#444; padding:20px; flex:1; min-width:250px; border-radius:8px;">
+      <h3>Đa dạng sim đẹp</h3>
+      <p>Sim tứ quý, sim năm sinh, sim phong thủy.</p>
+    </div>
+    <div class="card" style="background-color:#444; padding:20px; flex:1; min-width:250px; border-radius:8px;">
+      <h3>Giao dịch tiện lợi</h3>
+      <p>Mua online nhanh chóng, giao hàng tận nơi.</p>
+    </div>
+    <div class="card" style="background-color:#444; padding:20px; flex:1; min-width:250px; border-radius:8px;">
+      <h3>Hỗ trợ 24/7</h3>
+      <p>Tư vấn chọn sim hợp phong thủy và nhu cầu sử dụng.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" style="background-color:#1C1C1C; color:#FFF; text-align:center; padding:40px 20px;">
+  <h2>Khám phá ngay bộ sưu tập sim</h2>
+  <a href="/sim/list" class="btn btn-primary" style="background-color:#777; color:#FFF; padding:10px 20px; border-radius:5px; text-decoration:none;">Xem sim ngay</a>
+</section>
+
+</html>
+
+<style>
+  .zoom-image {
+    transition: transform 0.3s ease; /* animation mượt */
+  }
+
+  .zoom-image:hover {
+    transform: scale(1.05); /* zoom 5% khi hover */
+  }
+</style>

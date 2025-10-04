@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="view(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title}">Sim Store</title>
+
+    <style>
+        :root {
+            --brand-blue: #1e90ff;
+            --bg-dark: #0f172a;
+            --text-light: #f1f5f9;
+            --hover-bg: #1e293b;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Quan trọng: chiếm full màn hình */
+        }
+        /* Header */
+        header {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 30px;
+        }
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        header .logo img {
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        nav.menu {
+            background-color: #0f172a; /* giữ đồng bộ màu header */
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav.menu a {
+            color: #ffffff !important;   /* ép trắng luôn */
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav.menu a:hover {
+            color: #ffd700 !important;  /* vàng khi hover */
+        }
+        nav.menu {
+            display: flex;
+            align-items: center; /* căn giữa theo chiều dọc */
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-right select {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border: 1px solid #334155;
+            padding: 4px 6px;
+            border-radius: 4px;
+        }
+        .cart {
+            position: relative;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        .cart span {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: var(--brand-blue);
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+        /* Nội dung */
+        main {
+            flex: 1; /* Đẩy footer xuống cuối */
+            padding: 20px 40px;
+        }
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 16px;
+        }
+
+        .search-form input,
+        .search-form button {
+            padding: 5px 10px;
+            margin-top: 6px; /* hoặc margin-top tùy chỉnh để hạ xuống */
+        }
+        .search-form input {
+            padding: 5px 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .search-form button {
+            background: var(--brand-blue);
+            border: none;
+            color: white;
+            padding: 5px 8px;
+            margin-left: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #0d6efd; /* xanh đậm hơn khi hover */
+        }
+    </style>
+</head>
+<body>
+<header>
+    <!-- Logo -->
+    <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img th:src="@{/logosim.jpg}" alt="Logo" style="height:60px; width:60px; object-fit:cover;">
+        <h2 style="margin:0;">SimVN Store</h2>
+    </div>
+
+    <!-- Menu gọi từ file menu.html -->
+    <nav class="menu" th:replace="~{/shared/menu :: menu}"></nav>
+
+
+    <!-- Right section -->
+    <div class="header-right">
+        <!-- Language select -->
+        <select id="langSelect">
+            <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+            <option value="vi" th:selected="${#locale.language == 'vi'}">Tiếng Việt</option>
+            <option value="ja" th:selected="${#locale.language == 'ja'}">日本語</option>
+        </select>
+
+        <!-- Cart -->
+        <div class="cart" id="cartIcon">
+            <a th:href="@{/giohang}" style="text-decoration:none; color:inherit;">
+                🛒
+                <span id="cartCount" th:text="${cartCount} ?: 0">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Nội dung động -->
+<main th:replace="${content}">
+    Nội dung mặc định
+</main>
+
+<!-- Footer -->
+<footer>
+    <p th:text="#{footer.copy}">© 2024 Sim Store. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const cart = document.getElementById("cartCount");
+        let count = parseInt(cart.innerText);
+
+        // Demo: click giỏ hàng thì tăng số lượng
+        document.getElementById("cartIcon").addEventListener("click", () => {
+            count++;
+            cart.innerText = count;
+        });
+
+        // Demo: chọn ngôn ngữ
+        document.getElementById("langSelect").addEventListener("change", (e) => {
+            const lang = e.target.value;
+            window.location.href = "?lang=" + lang;
+        });
+    });
+</script>
+</body>
+</html>

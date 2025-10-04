@@ -1,0 +1,94 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="shared/layout :: view(~{::title}, ~{::section})">
+
+<head>
+    <title>Trang chủ</title>
+</head>
+
+<section class="home" style="display:flex; gap:20px; padding:20px; flex-wrap:wrap; align-items:flex-start;">
+
+    <!-- Left column: ảnh -->
+    <div class="left" style="flex:1; min-width:200px;">
+        <img th:src="@{/indexsim.jpg}" alt="Sim đẹp" style="width:100%; border-radius:8px;">
+    </div>
+
+    <!-- Center column: bảng danh sách sim (full chiều cao, nền đen) -->
+    <div class="center" style="flex:2; min-width:400px; background-color:#000; color:#EEE; padding:20px; display:flex; flex-direction:column;">
+
+        <table style="width:100%; border-collapse:collapse; border:1px solid #333; color:#EEE;">
+            <thead>
+            <tr style="background-color:#111;">
+                <th style="padding:8px; border:1px solid #333;">STT</th>
+                <th style="padding:8px; border:1px solid #333;">Số Sim</th>
+                <th style="padding:8px; border:1px solid #333;">Giá Bán</th>
+                <th style="padding:8px; border:1px solid #333;">Mạng</th>
+                <th style="padding:8px; border:1px solid #333;">Mua Ngay</th>
+                <th style="padding:8px; border:1px solid #333;">Giỏ Hàng</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr style="border-bottom:1px solid #333;">
+                <td style="padding:8px; border:1px solid #333;">1</td>
+                <td style="padding:8px; border:1px solid #333;">0987654321</td>
+                <td style="padding:8px; border:1px solid #333;">1.500.000₫</td>
+                <td style="padding:8px; border:1px solid #333;">Viettel</td>
+                <td style="padding:8px; border:1px solid #333;">
+                    <button style="padding:5px 10px; border-radius:5px; background-color:#555; color:#FFF; border:none;">Mua Ngay</button>
+                </td>
+                <td style="padding:8px; border:1px solid #333;">
+                    <button style="padding:5px 10px; border-radius:5px; background-color:#555; color:#FFF; border:none;">Thêm vào giỏ hàng</button>
+                </td>
+
+<!--                <td style="padding:8px; border:1px solid #333; text-align:center;">-->
+<!--                    <input type="checkbox">-->
+<!--                </td>-->
+            </tr>
+            <tr style="border-bottom:1px solid #333;">
+                <td style="padding:8px; border:1px solid #333;">2</td>
+                <td style="padding:8px; border:1px solid #333;">0912345678</td>
+                <td style="padding:8px; border:1px solid #333;">2.000.000₫</td>
+                <td style="padding:8px; border:1px solid #333;">Mobifone</td>
+                <td style="padding:8px; border:1px solid #333;">
+                    <button style="padding:5px 10px; border-radius:5px; background-color:#555; color:#FFF; border:none;">Mua Ngay</button>
+                </td>
+                <td style="padding:8px; border:1px solid #333;">
+                    <button style="padding:5px 10px; border-radius:5px; background-color:#555; color:#FFF; border:none;">Thêm vào giỏ hàng</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Nếu muốn kéo dài thêm khoảng trống màu đen xuống cuối -->
+        <div style="flex-grow:1;"></div>
+    </div>
+
+    <!-- Right column: bảng lọc theo giá (nền xanh dương đậm, bọc hẳn) -->
+    <div class="right" style="flex:1; min-width:200px; background-color:#0B1D4A; border-radius:8px; padding:15px; color:#FFF;">
+
+        <!-- Tiêu đề -->
+        <h3 style="color:#FFF; margin-bottom:15px; text-align:center;">Lọc theo giá</h3>
+
+        <!-- Bảng lọc -->
+        <table style="width:100%; border-collapse:collapse; color:#FFF;">
+            <tbody>
+            <tr style="cursor:pointer; border-bottom:1px solid #1A2B6F; background-color:#0B1D4A;">
+                <td style="padding:10px; text-align:center;">Dưới 500.000₫</td>
+            </tr>
+            <tr style="cursor:pointer; border-bottom:1px solid #1A2B6F; background-color:#0B1D4A;">
+                <td style="padding:10px; text-align:center;">500.000 – 1.000.000₫</td>
+            </tr>
+            <tr style="cursor:pointer; border-bottom:1px solid #1A2B6F; background-color:#0B1D4A;">
+                <td style="padding:10px; text-align:center;">1.000.000 – 2.000.000₫</td>
+            </tr>
+            <tr style="cursor:pointer; background-color:#0B1D4A;">
+                <td style="padding:10px; text-align:center;">Trên 2.000.000₫</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+</section>
+
+
+</html>

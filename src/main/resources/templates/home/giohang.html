@@ -1,0 +1,86 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="shared/layout :: view(~{::title}, ~{::section})">
+
+<head>
+    <title>Giỏ hàng</title>
+    <style>
+        table { width:100%; border-collapse:collapse; margin-top:20px; color:#EEE; }
+        th, td { padding:10px; border:1px solid #333; text-align:center; }
+        th { background-color:#000; }
+        tr:hover { background-color:#333; }
+        button { padding:10px 20px; border-radius:5px; background-color:#0B1D4A; color:#FFF; border:none; cursor:pointer; }
+    </style>
+</head>
+
+<section style="background-color:#1C1C1C; padding:20px; min-height:80vh;">
+
+    <h1 style="color:#EEE; text-align:center;">Giỏ hàng của bạn</h1>
+
+    <table style="width:100%; border-collapse:collapse; margin-top:20px; color:#EEE;">
+        <thead>
+        <tr style="background-color:#000;">
+            <th style="padding:10px; border:1px solid #333;">STT</th>
+            <th style="padding:10px; border:1px solid #333;">Số SIM</th>
+            <th style="padding:10px; border:1px solid #333;">Giá bán</th>
+            <th style="padding:10px; border:1px solid #333;">Mạng</th>
+            <th>
+                <input type="checkbox" id="selectAll"> Chọn tất cả
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td style="padding:8px; border:1px solid #333;">1</td>
+            <td style="padding:8px; border:1px solid #333;">0987654321</td>
+            <td style="padding:8px; border:1px solid #333;">1.500.000</td>
+            <td style="padding:8px; border:1px solid #333;">Viettel</td>
+            <td style="padding:8px; border:1px solid #333;"><input type="checkbox" class="select-sim" value="1500000"></td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #333;">2</td>
+            <td style="padding:8px; border:1px solid #333;">0912345678</td>
+            <td style="padding:8px; border:1px solid #333;">2.000.000</td>
+            <td style="padding:8px; border:1px solid #333;">Mobifone</td>
+            <td style="padding:8px; border:1px solid #333;"><input type="checkbox" class="select-sim" value="2000000"></td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #333;">3</td>
+            <td style="padding:8px; border:1px solid #333;">0976543210</td>
+            <td style="padding:8px; border:1px solid #333;">1.000.000</td>
+            <td style="padding:8px; border:1px solid #333;">Vinaphone</td>
+            <td style="padding:8px; border:1px solid #333;"><input type="checkbox" class="select-sim" value="1000000"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top:10px; font-size:18px; color:#EEE;">
+        Tổng tiền: <span id="totalPrice">0₫</span>
+    </div>
+
+    <div style="margin-top:20px;">
+        <button style="padding:10px 20px; border-radius:5px; background-color:#0B1D4A; color:#FFF; border:none;">Thanh toán</button>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('.select-sim');
+        const selectAll = document.getElementById('selectAll');
+        const totalPrice = document.getElementById('totalPrice');
+
+        function formatVND(value) {
+            return value.toLocaleString('vi-VN', {style:'currency', currency:'VND'});
+        }
+
+        function updateTotal() {
+            let total = 0;
+            checkboxes.forEach(cb => { if(cb.checked) total += parseInt(cb.value); });
+            totalPrice.textContent = formatVND(total);
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateTotal));
+        selectAll.addEventListener('change', function() {
+            checkboxes.forEach(cb => cb.checked = this.checked);
+            updateTotal();
+        });
+    </script>
+
+</section>
